@@ -20,9 +20,21 @@ def book():
     return render_template("booking.html")
 
 
-@app.route("/report")
-def reports():
-    return render_template("logs.html")
+@app.route("/report", methods=["GET", "POST"])
+def report():
+    if request.method == "POST":
+        description = request.form.get("description")
+        location = request.form.get("location")
+        date_found = request.form.get("date_found")
+        connection = get_db()
+        connection.execute(
+        "INSERT INTO items (description, location, date_found) VALUES (?, ?, ?)",
+        (description, location, date_found),
+        )
+        connection.commit()
+        connection.close()
+        return redirect(url_for("items"))
+    return render_template("report.html")
 
 
 @app.route("/home")
