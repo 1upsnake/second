@@ -1,4 +1,5 @@
 #this is the low tide proposal skeletons
+import sqlite3
 from flask import Flask , render_template,request,redirect,url_for
 from requests import request,session
 from werkzeug.security import generate_password_hash, check_password_hash
@@ -7,6 +8,13 @@ users = {
 }
 
 app = Flask(__name__)
+DATABASE = "lost_property.db"
+
+def get_db():
+    connection = sqlite3.connect(DATABASE)
+    connection.row_factory = sqlite3.Row
+    return connection
+
 
 @app.route("/")
 def home():
@@ -37,9 +45,7 @@ def report():
     return render_template("report.html")
 
 
-@app.route("/home")
-def home ():
-    return render_template("home.html")
+
 
 
 @app.route("/login", methods=["GET","POST"])
